@@ -22,6 +22,8 @@ Route::get('/', function () {
     return redirect()->route('public.home');
 });
 
+Route::view('/project/healthy-food-app', 'public.project-showcase')->name('project.showcase');
+
 Route::middleware('auth')->group(function () {
     Route::get('/menus', [App\Http\Controllers\MenuController::class, 'index'])->name('public.menus.index');
 });

@@ -41,7 +41,7 @@
             <div class="box shadow rounded-4 mb-4" data-bs-toggle="modal" data-bs-target="#menuModal{{ $menu->id }}">
                 <div>
                     <div class="img-box">
-                        <img src="{{ asset('storage/' . $menu->image_path) }}" alt="{{ $menu->name }}"
+                        <img src="{{ $menu->image_url }}" alt="{{ $menu->name }}"
                             class="img-fluid rounded-top-4">
                     </div>
                     <div class="detail-box p-3">
@@ -72,7 +72,7 @@
                     </div>
                     <div class="modal-body d-flex flex-column flex-md-row">
                         <div class="me-md-3 mb-3 mb-md-0 text-center">
-                            <img src="{{ asset('storage/' . $menu->image_path) }}" alt="{{ $menu->name }}"
+                            <img src="{{ $menu->image_url }}" alt="{{ $menu->name }}"
                                 class="img-fluid rounded-4" style="max-height: 250px;">
                         </div>
                         <div>

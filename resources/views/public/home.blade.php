@@ -35,7 +35,7 @@
                         <div class="box shadow rounded-4 mb-4">
                             <div>
                                 <div class="img-box">
-                                    <img src="{{ asset('storage/' . $menu->image_path) }}" alt="{{ $menu->name }}"
+                                    <img src="{{ $menu->image_url }}" alt="{{ $menu->name }}"
                                         class="img-fluid rounded-top-4">
                                 </div>
                                 <div class="detail-box p-3">

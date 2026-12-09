@@ -19,6 +19,38 @@ class Menu extends Model
         'categories_id',
     ];
 
+    public function getImageUrlAttribute(): string
+    {
+        $imagePath = trim((string) $this->getAttribute('image_path'), '/');
+        $imagePath = preg_replace('#^(?:public/)?storage/#', '', $imagePath) ?? $imagePath;
+        $paths = array_unique([$imagePath, 'images/' . ltrim($imagePath, '/')]);
+
+        foreach ($paths as $path) {
+            if ($path === '') {
+                continue;
+            }
+
+            $filename = pathinfo($path, PATHINFO_FILENAME);
+            $directory = dirname($path);
+            $directory = $directory === '.' ? '' : $directory . '/';
+            $filenames = $filename === 'es-teh' ? [$filename, 'esteh'] : [$filename];
+            $extension = pathinfo($path, PATHINFO_EXTENSION);
+            $extensions = array_unique(array_filter([$extension, 'jpg', 'jpeg', 'png', 'webp']));
+
+            foreach ($filenames as $candidateName) {
+                foreach ($extensions as $candidateExtension) {
+                    $candidate = 'storage/' . $directory . $candidateName . '.' . $candidateExtension;
+
+                    if (is_file(public_path($candidate))) {
+                        return asset($candidate);
+                    }
+                }
+            }
+        }
+
+        return asset('storage/images/categories/main_course.jpg');
+    }
+
     public function category()
     {
         return $this->belongsTo(Category::class, 'categories_id');
